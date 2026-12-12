@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="THE SYSTEM">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>THE SYSTEM — Life RPG</title>
+<style>
+:root{--bg:#070b14;--panel:#101a2b;--panel2:#14223a;--line:#243958;--blue:#48b8ff;--cyan:#8ce4ff;--muted:#91a6c1;--white:#eff7ff;--green:#62e6b1;--gold:#f6d47b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#17345b 0,#0a1425 38%,var(--bg) 75%);color:var(--white);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.app{max-width:680px;margin:auto;padding:18px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--blue);font-weight:800}.online{font-size:10px;color:var(--green);border:1px solid #286b62;border-radius:30px;padding:5px 9px;letter-spacing:1px}
+.hero{border:1px solid #28517b;border-radius:20px;padding:20px;background:linear-gradient(145deg,#142b49dd,#0c1526f2 65%),radial-gradient(circle at 80% 15%,#286da8,transparent 42%);box-shadow:0 0 32px #168bd51c,inset 0 0 25px #398dd011;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #48b8ff22;border-radius:50%;right:-75px;top:-65px;box-shadow:0 0 0 18px #48b8ff08,0 0 0 38px #48b8ff06}
+.playerline{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;position:relative;z-index:1}.playername{font-size:21px;font-weight:900;letter-spacing:1px}.rank{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800;margin-top:3px}.level{text-align:right;color:var(--muted);font-size:10px;letter-spacing:1px}.level strong{display:block;color:white;font-size:28px;line-height:1.1}.xpinfo{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:22px 0 7px}.bar{height:9px;background:#263a55;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#238be9,#8ce4ff);border-radius:20px;box-shadow:0 0 12px #48b8ff88;transition:width .25s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 18px}.stat{background:#101b2d;border:1px solid var(--line);border-radius:14px;padding:12px}.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px}.stat b{font-size:22px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#0b1423;padding:5px;border:1px solid var(--line);border-radius:13px;margin:16px 0}.tab{border:0;background:transparent;color:var(--muted);padding:10px 3px;border-radius:9px;font-size:11px;font-weight:800}.tab.active{background:#17385b;color:var(--cyan);box-shadow:inset 0 0 0 1px #28649a}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:17px 0 10px}.sectionhead h2{font-size:13px;letter-spacing:1.5px;margin:0;color:var(--cyan)}.hint{color:var(--muted);font-size:11px}
+.card{background:linear-gradient(145deg,#111e32,#0d1727);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px}.quest{display:flex;align-items:center;gap:11px}.check{appearance:none;width:22px;height:22px;flex:none;border:1px solid #4b6d91;border-radius:7px;background:#0a1423;position:relative}.check:checked{background:#167fbd;border-color:#65cfff}.check:checked:after{content:"✓";position:absolute;inset:0;text-align:center;color:white;font-weight:900}.qtext{flex:1;min-width:0}.qname{font-weight:650;font-size:13px}.qmeta{font-size:10px;color:var(--muted);margin-top:3px}.reward{color:var(--cyan);font-weight:800;font-size:12px;white-space:nowrap}
+button{cursor:pointer}.primary{border:1px solid #398ed0;background:linear-gradient(100deg,#1265a8,#174b7c);color:white;border-radius:11px;padding:11px 14px;font-weight:800}.ghost{border:1px solid var(--line);background:#101c2d;color:var(--cyan);border-radius:10px;padding:9px 12px;font-weight:700;font-size:12px}
+.skill{display:flex;align-items:center;gap:10px}.skillicon{width:38px;height:38px;border-radius:11px;background:#183453;display:grid;place-items:center;color:var(--cyan);font-size:17px}.skillbody{flex:1}.skillname{font-weight:750;font-size:13px}.skilldesc{font-size:10px;color:var(--muted)}.skilllevel{color:var(--cyan);font-size:11px;font-weight:800}
+.missiontitle{font-weight:800}.missiondesc{font-size:12px;color:var(--muted);margin:5px 0 10px}.tag{font-size:10px;color:var(--gold);letter-spacing:1px}
+.achievement{display:flex;gap:10px;align-items:center}.medal{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#24344a;color:var(--gold);font-size:18px}.locked{opacity:.45;filter:grayscale(1)}
+input[type=text]{width:100%;background:#091322;color:white;border:1px solid var(--line);padding:12px;border-radius:10px;font-size:14px}
+.panel{display:none}.panel.active{display:block}.footer{text-align:center;color:#657d9c;font-size:9px;letter-spacing:1.4px;margin-top:25px}
+.notice{background:#132c43;border:1px solid #285b82;border-radius:12px;padding:12px;color:#b9ddf5;font-size:12px;margin-bottom:12px}
+@media(min-width:600px){.app{padding-top:28px}.hero{padding:25px}.playername{font-size:25px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top"><div><div class="eyebrow">[ HUNTER ASSOCIATION // PERSONAL SYSTEM ]</div><div style="font-size:11px;color:var(--muted)">LIFE RPG • BUILD 01</div></div><div class="online">● SYSTEM ONLINE</div></div>
+  <section class="hero">
+    <div class="playerline"><div><div class="eyebrow">PLAYER PROFILE</div><div class="playername" id="playerName">THE CHOSEN ONE</div><div class="rank" id="rank">E-RANK HUNTER</div></div><div class="level">PLAYER LEVEL<strong id="level">01</strong></div></div>
+    <div class="xpinfo"><span>EXPERIENCE</span><span id="xpLabel">0 / 100 XP</span></div><div class="bar"><div class="fill" id="xpFill"></div></div>
+  </section>
+  <section class="stats">
+    <div class="stat"><small>XP EARNED TODAY</small><b id="todayXP">0</b></div>
+    <div class="stat"><small>QUESTS CLEARED</small><b id="questCount">0/8</b></div>
+    <div class="stat"><small>STREAK</small><b id="streak">0 🔥</b></div>
+  </section>
+  <nav class="tabs">
+    <button class="tab active" data-tab="quests">QUESTS</button><button class="tab" data-tab="skills">SKILLS</button><button class="tab" data-tab="missions">MISSIONS</button><button class="tab" data-tab="profile">PROFILE</button>
+  </nav>
+  <section class="panel active" id="quests">
+    <div class="sectionhead"><h2>[ DAILY QUESTS ]</h2><span class="hint" id="dateLabel"></span></div>
+    <div class="notice">Clear your daily missions to gain EXP. Progress is saved on this device. Your quest checklist refreshes each new day.</div>
+    <div id="questList"></div>
+    <div class="sectionhead"><h2>[ BONUS CHALLENGE ]</h2><span class="hint">OPTIONAL</span></div>
+    <div class="card quest"><div class="qtext"><div class="qname">Complete one task you've been postponing</div><div class="qmeta">BONUS MISSION</div></div><span class="reward">+30 XP</span><input class="check" type="checkbox" id="bonusCheck" aria-label="Complete bonus challenge"></div>
+  </section>
+  <section class="panel" id="skills">
+    <div class="sectionhead"><h2>[ SKILL TREE ]</h2><span class="hint">TRAIN YOUR ATTRIBUTES</span></div>
+    <div id="skillList"></div>
+  </section>
+  <section class="panel" id="missions">
+    <div class="sectionhead"><h2>[ WEEKLY DUNGEONS ]</h2><span class="hint">LONG-TERM CHALLENGES</span></div>
+    <div id="missionList"></div>
+    <div class="sectionhead"><h2>[ ACHIEVEMENTS ]</h2></div>
+    <div id="achievementList"></div>
+  </section>
+  <section class="panel" id="profile">
+    <div class="sectionhead"><h2>[ PLAYER SETTINGS ]</h2></div>
+    <div class="card"><div class="qname" style="margin-bottom:9px">Character name</div><input type="text" id="nameInput" maxlength="24" placeholder="Enter your hunter name"><button class="primary" id="saveName" style="margin-top:9px;width:100%">SAVE PROFILE</button></div>
+    <div class="card"><div class="qname">Your system data</div><p class="hint">Your progress is stored locally in this browser on this device. Clearing browser website data may erase it.</p><button class="ghost" id="exportData">EXPORT PROGRESS</button> <button class="ghost" id="resetData">RESET PROGRESS</button></div>
+    <div class="card"><div class="qname">Install on iPhone</div><p class="hint">After this app is published at a secure web address, open it in Safari, tap Share, then choose “Add to Home Screen”.</p></div>
+  </section>
+  <div class="footer">THE SYSTEM // YOUR JOURNEY, YOUR PROGRESSION</div>
+</main>
+<script>
+const quests=[
+ {name:"Complete a focused study session",skill:"Academics",xp:20},
+ {name:"Complete a workout or active movement session",skill:"Strength",xp:25},
+ {name:"Practise music or a creative skill",skill:"Music",xp:20},
+ {name:"Plan your day and finish a priority task",skill:"Discipline",xp:10},
+ {name:"Read or learn for 20 minutes",skill:"Wisdom",xp:10},
+ {name:"Learn one new concept",skill:"General Knowledge",xp:15},
+ {name:"Make progress on a creative project",skill:"Creativity",xp:10},
+ {name:"Practise communication or connect with someone",skill:"Social Skills",xp:10}
+];
+const skills=[["Strength","Fitness and physical training","⚔"],["Academics","Studying and technical knowledge","📘"],["Music","Production and musical ability","♫"],["Discipline","Consistency and routines","🛡"],["Creativity","Creative thinking and projects","✦"],["Social Skills","Communication and teamwork","♧"],["Financial Literacy","Money knowledge and planning","◈"],["General Knowledge","Curiosity and lifelong learning","⌘"]];
+const missions=[["THE CONSISTENCY TRIAL","Complete at least 5 daily quests on 4 different days this week.",150, s=>s.weekDays>=4],["THE KNOWLEDGE DUNGEON","Complete 5 learning or study quests this week.",100,s=>s.weekStudy>=5],["THE CREATOR'S CHALLENGE","Complete 3 music or creativity quests this week.",100,s=>s.weekCreate>=3]];
+const today=()=>new Date().toLocaleDateString("en-CA");
+const weekKey=()=>{let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toLocaleDateString("en-CA")};
+let data=JSON.parse(localStorage.getItem("lifeRPG")||"{}");
+function fresh(){return {name:"THE CHOSEN ONE",totalXP:0,bonusDays:[],completed:{},daily:{},skillXP:{},week:{key:weekKey(),days:[],study:0,create:0},streak:0,lastComplete:""}}
+data={...fresh(),...data};
+if(data.week?.key!==weekKey())data.week={key:weekKey(),days:[],study:0,create:0};
+const save=()=>localStorage.setItem("lifeRPG",JSON.stringify(data));
+function dayData(){let k=today();if(!data.completed[k])data.completed[k]=[];if(!data.daily[k])data.daily[k]=0;return k}
+function xpForLevel(l){return 100+(l-1)*50}
+function levelInfo(xp){let level=1,remaining=xp;while(remaining>=xpForLevel(level)){remaining-=xpForLevel(level);level++}return {level,into:remaining,need:xpForLevel(level)}}
+function rankFor(l){return l>=30?"S-RANK HUNTER":l>=20?"A-RANK HUNTER":l>=14?"B-RANK HUNTER":l>=9?"C-RANK HUNTER":l>=5?"D-RANK HUNTER":"E-RANK HUNTER"}
+function addXP(amount,skill){data.totalXP+=amount;data.daily[dayData()]=(data.daily[dayData()]||0)+amount;data.skillXP[skill]=(data.skillXP[skill]||0)+amount;save();render()}
+function render(){
+ let k=dayData(),done=data.completed[k],info=levelInfo(data.totalXP);
+ document.getElementById("playerName").textContent=data.name.toUpperCase();document.getElementById("level").textContent=String(info.level).padStart(2,"0");document.getElementById("rank").textContent=rankFor(info.level);document.getElementById("xpLabel").textContent=`${info.into} / ${info.need} XP`;document.getElementById("xpFill").style.width=(info.into/info.need*100)+"%";
+ document.getElementById("todayXP").textContent=data.daily[k]||0;document.getElementById("questCount").textContent=`${done.length}/8`;document.getElementById("streak").textContent=(data.streak||0)+" 🔥";document.getElementById("dateLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+ document.getElementById("questList").innerHTML=quests.map((q,i)=>`<div class="card quest"><input class="check qcheck" type="checkbox" data-i="${i}" ${done.includes(i)?"checked":""} aria-label="Complete ${q.name}"><div class="qtext"><div class="qname">${q.name}</div><div class="qmeta">${q.skill.toUpperCase()}</div></div><span class="reward">+${q.xp} XP</span></div>`).join("");
+ document.querySelectorAll(".qcheck").forEach(el=>el.addEventListener("change",e=>toggleQuest(+e.target.dataset.i,e.target.checked)));
+ document.getElementById("bonusCheck").checked=(data.bonusDays||[]).includes(k);
+ document.getElementById("skillList").innerHTML=skills.map(([n,d,ic])=>{let v=data.skillXP[n]||0,l=1+Math.floor(v/100);return `<div class="card skill"><div class="skillicon">${ic}</div><div class="skillbody"><div class="skillname">${n}</div><div class="skilldesc">${d}</div></div><div class="skilllevel">LV. ${l}</div></div>`}).join("");
+ let s={weekDays:data.week.days.length,weekStudy:data.week.study,weekCreate:data.week.create};
+ document.getElementById("missionList").innerHTML=missions.map(([n,d,reward,fn])=>`<div class="card"><div class="missiontitle">${n}</div><div class="missiondesc">${d}</div><span class="tag">REWARD: ${reward} XP</span><div class="hint" style="margin-top:7px">${fn(s)?"✓ COMPLETED":"IN PROGRESS"}</div></div>`).join("");
+ let ach=[["FIRST STEPS","Complete your first daily quest",data.totalXP>=1],["TEN QUESTS","Clear 10 daily quests",Object.values(data.completed).reduce((a,b)=>a+b.length,0)>=10],["LEVEL FIVE","Reach player level 5",info.level>=5],["DEDICATED","Earn 500 total XP",data.totalXP>=500]];
+ document.getElementById("achievementList").innerHTML=ach.map(([n,d,ok])=>`<div class="card achievement ${ok?"":"locked"}"><div class="medal">✦</div><div><div class="qname">${n}</div><div class="qmeta">${d}</div></div><div style="margin-left:auto">${ok?"✓":"🔒"}</div></div>`).join("");
+ document.getElementById("nameInput").value=data.name;
+}
+function toggleQuest(i,on){let k=dayData(),arr=data.completed[k],q=quests[i];if(on&&!arr.includes(i)){arr.push(i);addXP(q.xp,q.skill);if(q.skill==="Academics"||q.skill==="General Knowledge"){data.week.study++}if(q.skill==="Music"||q.skill==="Creativity"){data.week.create++}if(!data.week.days.includes(k)&&arr.length>=5){data.week.days.push(k)}if(data.lastComplete!==k){data.streak=(data.streak||0)+1;data.lastComplete=k}}else if(!on&&arr.includes(i)){arr.splice(arr.indexOf(i),1);data.totalXP=Math.max(0,data.totalXP-q.xp);data.daily[k]=Math.max(0,(data.daily[k]||0)-q.xp);data.skillXP[q.skill]=Math.max(0,(data.skillXP[q.skill]||0)-q.xp);if(q.skill==="Academics"||q.skill==="General Knowledge")data.week.study=Math.max(0,data.week.study-1);if(q.skill==="Music"||q.skill==="Creativity")data.week.create=Math.max(0,data.week.create-1);if(arr.length<5)data.week.days=data.week.days.filter(x=>x!==k)}save();render()}
+document.getElementById("bonusCheck").addEventListener("change",e=>{let k=dayData();data.bonusDays=data.bonusDays||[];if(e.target.checked&&!data.bonusDays.includes(k)){data.bonusDays.push(k);addXP(30,"Discipline")}else if(!e.target.checked&&data.bonusDays.includes(k)){data.bonusDays=data.bonusDays.filter(x=>x!==k);data.totalXP=Math.max(0,data.totalXP-30);data.daily[k]=Math.max(0,(data.daily[k]||0)-30);data.skillXP.Discipline=Math.max(0,(data.skillXP.Discipline||0)-30);save();render()}});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))}));
+document.getElementById("saveName").addEventListener("click",()=>{let n=document.getElementById("nameInput").value.trim();if(n){data.name=n;save();render()}});
+document.getElementById("exportData").addEventListener("click",()=>{let a=document.createElement("a"),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});a.href=URL.createObjectURL(blob);a.download="the-system-progress.json";a.click();URL.revokeObjectURL(a.href)});
+document.getElementById("resetData").addEventListener("click",()=>{if(confirm("Reset all player progress on this device? This cannot be undone.")){data=fresh();save();render()}});
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();
+</script>
+</body>
+</html>
