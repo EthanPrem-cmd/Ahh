@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d18">
+<meta name="theme-color" content="#100d18">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="THE SYSTEM">
@@ -11,29 +11,84 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>THE SYSTEM — Life RPG</title>
 <style>
-:root{--bg:#070b14;--panel:#101a2b;--panel2:#14223a;--line:#243958;--blue:#48b8ff;--cyan:#8ce4ff;--muted:#91a6c1;--white:#eff7ff;--green:#62e6b1;--gold:#f6d47b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#17345b 0,#0a1425 38%,var(--bg) 75%);color:var(--white);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.app{max-width:680px;margin:auto;padding:18px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--blue);font-weight:800}.online{font-size:10px;color:var(--green);border:1px solid #286b62;border-radius:30px;padding:5px 9px;letter-spacing:1px}
-.hero{border:1px solid #28517b;border-radius:20px;padding:20px;background:linear-gradient(145deg,#142b49dd,#0c1526f2 65%),radial-gradient(circle at 80% 15%,#286da8,transparent 42%);box-shadow:0 0 32px #168bd51c,inset 0 0 25px #398dd011;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #48b8ff22;border-radius:50%;right:-75px;top:-65px;box-shadow:0 0 0 18px #48b8ff08,0 0 0 38px #48b8ff06}
-.playerline{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;position:relative;z-index:1}.playername{font-size:21px;font-weight:900;letter-spacing:1px}.rank{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800;margin-top:3px}.level{text-align:right;color:var(--muted);font-size:10px;letter-spacing:1px}.level strong{display:block;color:white;font-size:28px;line-height:1.1}.xpinfo{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:22px 0 7px}.bar{height:9px;background:#263a55;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#238be9,#8ce4ff);border-radius:20px;box-shadow:0 0 12px #48b8ff88;transition:width .25s}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 18px}.stat{background:#101b2d;border:1px solid var(--line);border-radius:14px;padding:12px}.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px}.stat b{font-size:22px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#0b1423;padding:5px;border:1px solid var(--line);border-radius:13px;margin:16px 0}.tab{border:0;background:transparent;color:var(--muted);padding:10px 3px;border-radius:9px;font-size:11px;font-weight:800}.tab.active{background:#17385b;color:var(--cyan);box-shadow:inset 0 0 0 1px #28649a}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:17px 0 10px}.sectionhead h2{font-size:13px;letter-spacing:1.5px;margin:0;color:var(--cyan)}.hint{color:var(--muted);font-size:11px}
-.card{background:linear-gradient(145deg,#111e32,#0d1727);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px}.quest{display:flex;align-items:center;gap:11px}.check{appearance:none;width:22px;height:22px;flex:none;border:1px solid #4b6d91;border-radius:7px;background:#0a1423;position:relative}.check:checked{background:#167fbd;border-color:#65cfff}.check:checked:after{content:"✓";position:absolute;inset:0;text-align:center;color:white;font-weight:900}.qtext{flex:1;min-width:0}.qname{font-weight:650;font-size:13px}.qmeta{font-size:10px;color:var(--muted);margin-top:3px}.reward{color:var(--cyan);font-weight:800;font-size:12px;white-space:nowrap}
-button{cursor:pointer}.primary{border:1px solid #398ed0;background:linear-gradient(100deg,#1265a8,#174b7c);color:white;border-radius:11px;padding:11px 14px;font-weight:800}.ghost{border:1px solid var(--line);background:#101c2d;color:var(--cyan);border-radius:10px;padding:9px 12px;font-weight:700;font-size:12px}
-.skill{display:flex;align-items:center;gap:10px}.skillicon{width:38px;height:38px;border-radius:11px;background:#183453;display:grid;place-items:center;color:var(--cyan);font-size:17px}.skillbody{flex:1}.skillname{font-weight:750;font-size:13px}.skilldesc{font-size:10px;color:var(--muted)}.skilllevel{color:var(--cyan);font-size:11px;font-weight:800}
-.missiontitle{font-weight:800}.missiondesc{font-size:12px;color:var(--muted);margin:5px 0 10px}.tag{font-size:10px;color:var(--gold);letter-spacing:1px}
-.achievement{display:flex;gap:10px;align-items:center}.medal{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#24344a;color:var(--gold);font-size:18px}.locked{opacity:.45;filter:grayscale(1)}
-input[type=text]{width:100%;background:#091322;color:white;border:1px solid var(--line);padding:12px;border-radius:10px;font-size:14px}
-.panel{display:none}.panel.active{display:block}.footer{text-align:center;color:#657d9c;font-size:9px;letter-spacing:1.4px;margin-top:25px}
-.notice{background:#132c43;border:1px solid #285b82;border-radius:12px;padding:12px;color:#b9ddf5;font-size:12px;margin-bottom:12px}
+:root{--bg:#090811;--panel:#171321;--panel2:#211a30;--line:#3a2d4d;--blue:#b69aff;--cyan:#e0cfff;--muted:#aaa0bb;--white:#f7f1ff;--green:#9bd8bf;--gold:#e8d2a0}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -12%,#392653 0,#171225 38%,var(--bg) 78%);background-attachment:fixed;color:var(--white);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.app{max-width:680px;margin:auto;padding:18px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--blue);font-weight:800}
+.online{font-size:10px;color:var(--green);border:1px solid #456b5b;border-radius:30px;padding:5px 9px;letter-spacing:1px;white-space:nowrap}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.audio-chip{border:1px solid #514064;background:#1b1526;color:#d8c5f2;border-radius:999px;padding:7px 9px;font-size:9px;font-weight:800;letter-spacing:.6px}
+.audio-chip.active{border-color:#8b70ad;background:#302340;color:#f1e5ff}
+.hero{border:1px solid #665080;border-radius:20px;padding:20px;background:linear-gradient(145deg,#30223fe8,#15111ff5 65%),radial-gradient(circle at 82% 12%,#8862aa,transparent 44%);box-shadow:0 0 42px #a77bda1b,inset 0 0 28px #c4a2ed12;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #d4b7ff20;border-radius:50%;right:-75px;top:-65px;box-shadow:0 0 0 18px #c5a1ff09,0 0 0 38px #c5a1ff06}
+.playerline{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;position:relative;z-index:1}
+.playername{font-size:21px;font-weight:900;letter-spacing:1px}
+.rank{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800;margin-top:3px}
+.level{text-align:right;color:var(--muted);font-size:10px;letter-spacing:1px}
+.level strong{display:block;color:white;font-size:28px;line-height:1.1}
+.xpinfo{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:22px 0 7px}
+.bar{height:9px;background:#382e48;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#9470c9,#e0cfff);border-radius:20px;box-shadow:0 0 14px #c7a4ff77;transition:width .25s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 18px}
+.stat{background:linear-gradient(145deg,#211a2d,#171321);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px}
+.stat b{font-size:22px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#110e19;padding:5px;border:1px solid #382b49;border-radius:13px;margin:16px 0}
+.tab{border:0;background:transparent;color:var(--muted);padding:10px 3px;border-radius:9px;font-size:11px;font-weight:800}
+.tab.active{background:linear-gradient(120deg,#3a2851,#2b2140);color:#e4d3ff;box-shadow:inset 0 0 0 1px #765b9a}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:17px 0 10px}
+.sectionhead h2{font-size:13px;letter-spacing:1.5px;margin:0;color:#d7c0fa}
+.hint{color:var(--muted);font-size:11px}
+.card{background:linear-gradient(145deg,#211a2d,#171321);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px;box-shadow:0 8px 24px #00000018}
+.quest{display:flex;align-items:center;gap:11px}
+.check{appearance:none;width:22px;height:22px;flex:none;border:1px solid #76638e;border-radius:7px;background:#100d18;position:relative}
+.check:checked{background:#8763b6;border-color:#d2b7ff}
+.check:checked:after{content:"✓";position:absolute;inset:0;text-align:center;color:white;font-weight:900}
+.qtext{flex:1;min-width:0}
+.qname{font-weight:650;font-size:13px}
+.qmeta{font-size:10px;color:var(--muted);margin-top:3px}
+.reward{color:var(--cyan);font-weight:800;font-size:12px;white-space:nowrap}
+button{cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+button:active{transform:scale(.97)}
+.primary{border:1px solid #8c70b2;background:linear-gradient(105deg,#76539f,#4e3a70);color:white;border-radius:11px;padding:11px 14px;font-weight:800}
+.ghost{border:1px solid #49375e;background:#211a2d;color:#dcc8ff;border-radius:10px;padding:9px 12px;font-weight:700;font-size:12px}
+.skill{display:flex;align-items:center;gap:10px}
+.skillicon{width:38px;height:38px;border-radius:11px;background:#342747;display:grid;place-items:center;color:#e1ceff;font-size:11px;font-weight:900;letter-spacing:.5px}
+.skillbody{flex:1}
+.skillname{font-weight:750;font-size:13px}
+.skilldesc{font-size:10px;color:var(--muted)}
+.skilllevel{color:var(--cyan);font-size:11px;font-weight:800}
+.missiontitle{font-weight:800}
+.missiondesc{font-size:12px;color:var(--muted);margin:5px 0 10px}
+.tag{font-size:10px;color:var(--gold);letter-spacing:1px}
+.achievement{display:flex;gap:10px;align-items:center}
+.medal{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#3b2d47;color:var(--gold);font-size:18px}
+.locked{opacity:.45;filter:grayscale(1)}
+input[type=text]{width:100%;background:#100d18;color:white;border:1px solid #49375e;padding:12px;border-radius:10px;font-size:14px}
+input[type=range]{accent-color:#b69aff;flex:1;min-width:110px}
+.panel{display:none}
+.panel.active{display:block}
+.footer{text-align:center;color:#897c9e;font-size:9px;letter-spacing:1.4px;margin-top:25px}
+.notice{background:#241b31;border:1px solid #57416e;border-radius:12px;padding:12px;color:#d7c5ed;font-size:12px;margin-bottom:12px}
+.audio-settings{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.audio-label{font-size:10px;color:var(--muted);letter-spacing:.8px}
 @media(min-width:600px){.app{padding-top:28px}.hero{padding:25px}.playername{font-size:25px}}
+@media(max-width:420px){.top{align-items:flex-start}.top-actions{max-width:190px}.online{display:none}.audio-chip{font-size:8px;padding:7px 8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <main class="app">
-  <div class="top"><div><div class="eyebrow">[ HUNTER ASSOCIATION // PERSONAL SYSTEM ]</div><div style="font-size:11px;color:var(--muted)">LIFE RPG • BUILD 01</div></div><div class="online">● SYSTEM ONLINE</div></div>
+  <div class="top">
+    <div><div class="eyebrow">[ HUNTER ASSOCIATION // PERSONAL SYSTEM ]</div><div style="font-size:11px;color:var(--muted)">LIFE RPG • BUILD 02</div></div>
+    <div class="top-actions">
+      <button class="audio-chip" id="musicToggle" type="button">PLAY AMBIENCE</button>
+      <button class="audio-chip active" id="sfxToggle" type="button">SFX ON</button>
+      <span class="online">SYSTEM ONLINE</span>
+    </div>
+  </div>
   <section class="hero">
     <div class="playerline"><div><div class="eyebrow">PLAYER PROFILE</div><div class="playername" id="playerName">THE CHOSEN ONE</div><div class="rank" id="rank">E-RANK HUNTER</div></div><div class="level">PLAYER LEVEL<strong id="level">01</strong></div></div>
     <div class="xpinfo"><span>EXPERIENCE</span><span id="xpLabel">0 / 100 XP</span></div><div class="bar"><div class="fill" id="xpFill"></div></div>
@@ -41,7 +96,7 @@ input[type=text]{width:100%;background:#091322;color:white;border:1px solid var(
   <section class="stats">
     <div class="stat"><small>XP EARNED TODAY</small><b id="todayXP">0</b></div>
     <div class="stat"><small>QUESTS CLEARED</small><b id="questCount">0/8</b></div>
-    <div class="stat"><small>STREAK</small><b id="streak">0 🔥</b></div>
+    <div class="stat"><small>STREAK</small><b id="streak">0</b></div>
   </section>
   <nav class="tabs">
     <button class="tab active" data-tab="quests">QUESTS</button><button class="tab" data-tab="skills">SKILLS</button><button class="tab" data-tab="missions">MISSIONS</button><button class="tab" data-tab="profile">PROFILE</button>
@@ -66,6 +121,12 @@ input[type=text]{width:100%;background:#091322;color:white;border:1px solid var(
   <section class="panel" id="profile">
     <div class="sectionhead"><h2>[ PLAYER SETTINGS ]</h2></div>
     <div class="card"><div class="qname" style="margin-bottom:9px">Character name</div><input type="text" id="nameInput" maxlength="24" placeholder="Enter your hunter name"><button class="primary" id="saveName" style="margin-top:9px;width:100%">SAVE PROFILE</button></div>
+    <div class="card">
+      <div class="qname">Sound & atmosphere</div>
+      <p class="hint">Play a soft, original ambient soundscape while you use the system. Audio starts only when you choose to play it.</p>
+      <div class="audio-settings"><button class="primary" id="profileMusicToggle" type="button">PLAY AMBIENCE</button><span class="audio-label">MUSIC VOLUME</span><input id="musicVolume" type="range" min="0" max="100" value="28" aria-label="Music volume"></div>
+      <div class="audio-settings"><button class="ghost" id="profileSfxToggle" type="button">SOUND EFFECTS: ON</button><span class="audio-label">BUTTON FEEDBACK</span></div>
+    </div>
     <div class="card"><div class="qname">Your system data</div><p class="hint">Your progress is stored locally in this browser on this device. Clearing browser website data may erase it.</p><button class="ghost" id="exportData">EXPORT PROGRESS</button> <button class="ghost" id="resetData">RESET PROGRESS</button></div>
     <div class="card"><div class="qname">Install on iPhone</div><p class="hint">After this app is published at a secure web address, open it in Safari, tap Share, then choose “Add to Home Screen”.</p></div>
   </section>
@@ -82,12 +143,12 @@ const quests=[
  {name:"Make progress on a creative project",skill:"Creativity",xp:10},
  {name:"Practise communication or connect with someone",skill:"Social Skills",xp:10}
 ];
-const skills=[["Strength","Fitness and physical training","⚔"],["Academics","Studying and technical knowledge","📘"],["Music","Production and musical ability","♫"],["Discipline","Consistency and routines","🛡"],["Creativity","Creative thinking and projects","✦"],["Social Skills","Communication and teamwork","♧"],["Financial Literacy","Money knowledge and planning","◈"],["General Knowledge","Curiosity and lifelong learning","⌘"]];
-const missions=[["THE CONSISTENCY TRIAL","Complete at least 5 daily quests on 4 different days this week.",150, s=>s.weekDays>=4],["THE KNOWLEDGE DUNGEON","Complete 5 learning or study quests this week.",100,s=>s.weekStudy>=5],["THE CREATOR'S CHALLENGE","Complete 3 music or creativity quests this week.",100,s=>s.weekCreate>=3]];
+const skills=[["Strength","Fitness and physical training","ST"],["Academics","Studying and technical knowledge","AC"],["Music","Production and musical ability","MU"],["Discipline","Consistency and routines","DI"],["Creativity","Creative thinking and projects","CR"],["Social Skills","Communication and teamwork","SO"],["Financial Literacy","Money knowledge and planning","FI"],["General Knowledge","Curiosity and lifelong learning","GK"]];
+const missions=[["THE CONSISTENCY TRIAL","Complete at least 5 daily quests on 4 different days this week.",150,s=>s.weekDays>=4],["THE KNOWLEDGE DUNGEON","Complete 5 learning or study quests this week.",100,s=>s.weekStudy>=5],["THE CREATOR'S CHALLENGE","Complete 3 music or creativity quests this week.",100,s=>s.weekCreate>=3]];
 const today=()=>new Date().toLocaleDateString("en-CA");
 const weekKey=()=>{let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toLocaleDateString("en-CA")};
 let data=JSON.parse(localStorage.getItem("lifeRPG")||"{}");
-function fresh(){return {name:"THE CHOSEN ONE",totalXP:0,bonusDays:[],completed:{},daily:{},skillXP:{},week:{key:weekKey(),days:[],study:0,create:0},streak:0,lastComplete:""}}
+function fresh(){return {name:"THE CHOSEN ONE",totalXP:0,bonusDays:[],completed:{},daily:{},skillXP:{},week:{key:weekKey(),days:[],study:0,create:0},streak:0,lastComplete:"",soundEnabled:true,musicVolume:0.28}}
 data={...fresh(),...data};
 if(data.week?.key!==weekKey())data.week={key:weekKey(),days:[],study:0,create:0};
 const save=()=>localStorage.setItem("lifeRPG",JSON.stringify(data));
@@ -99,7 +160,7 @@ function addXP(amount,skill){data.totalXP+=amount;data.daily[dayData()]=(data.da
 function render(){
  let k=dayData(),done=data.completed[k],info=levelInfo(data.totalXP);
  document.getElementById("playerName").textContent=data.name.toUpperCase();document.getElementById("level").textContent=String(info.level).padStart(2,"0");document.getElementById("rank").textContent=rankFor(info.level);document.getElementById("xpLabel").textContent=`${info.into} / ${info.need} XP`;document.getElementById("xpFill").style.width=(info.into/info.need*100)+"%";
- document.getElementById("todayXP").textContent=data.daily[k]||0;document.getElementById("questCount").textContent=`${done.length}/8`;document.getElementById("streak").textContent=(data.streak||0)+" 🔥";document.getElementById("dateLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+ document.getElementById("todayXP").textContent=data.daily[k]||0;document.getElementById("questCount").textContent=`${done.length}/8`;document.getElementById("streak").textContent=(data.streak||0);document.getElementById("dateLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
  document.getElementById("questList").innerHTML=quests.map((q,i)=>`<div class="card quest"><input class="check qcheck" type="checkbox" data-i="${i}" ${done.includes(i)?"checked":""} aria-label="Complete ${q.name}"><div class="qtext"><div class="qname">${q.name}</div><div class="qmeta">${q.skill.toUpperCase()}</div></div><span class="reward">+${q.xp} XP</span></div>`).join("");
  document.querySelectorAll(".qcheck").forEach(el=>el.addEventListener("change",e=>toggleQuest(+e.target.dataset.i,e.target.checked)));
  document.getElementById("bonusCheck").checked=(data.bonusDays||[]).includes(k);
@@ -107,7 +168,7 @@ function render(){
  let s={weekDays:data.week.days.length,weekStudy:data.week.study,weekCreate:data.week.create};
  document.getElementById("missionList").innerHTML=missions.map(([n,d,reward,fn])=>`<div class="card"><div class="missiontitle">${n}</div><div class="missiondesc">${d}</div><span class="tag">REWARD: ${reward} XP</span><div class="hint" style="margin-top:7px">${fn(s)?"✓ COMPLETED":"IN PROGRESS"}</div></div>`).join("");
  let ach=[["FIRST STEPS","Complete your first daily quest",data.totalXP>=1],["TEN QUESTS","Clear 10 daily quests",Object.values(data.completed).reduce((a,b)=>a+b.length,0)>=10],["LEVEL FIVE","Reach player level 5",info.level>=5],["DEDICATED","Earn 500 total XP",data.totalXP>=500]];
- document.getElementById("achievementList").innerHTML=ach.map(([n,d,ok])=>`<div class="card achievement ${ok?"":"locked"}"><div class="medal">✦</div><div><div class="qname">${n}</div><div class="qmeta">${d}</div></div><div style="margin-left:auto">${ok?"✓":"🔒"}</div></div>`).join("");
+ document.getElementById("achievementList").innerHTML=ach.map(([n,d,ok])=>`<div class="card achievement ${ok?"":"locked"}"><div class="medal">✦</div><div><div class="qname">${n}</div><div class="qmeta">${d}</div></div><div style="margin-left:auto">${ok?"✓":"LOCKED"}</div></div>`).join("");
  document.getElementById("nameInput").value=data.name;
 }
 function toggleQuest(i,on){let k=dayData(),arr=data.completed[k],q=quests[i];if(on&&!arr.includes(i)){arr.push(i);addXP(q.xp,q.skill);if(q.skill==="Academics"||q.skill==="General Knowledge"){data.week.study++}if(q.skill==="Music"||q.skill==="Creativity"){data.week.create++}if(!data.week.days.includes(k)&&arr.length>=5){data.week.days.push(k)}if(data.lastComplete!==k){data.streak=(data.streak||0)+1;data.lastComplete=k}}else if(!on&&arr.includes(i)){arr.splice(arr.indexOf(i),1);data.totalXP=Math.max(0,data.totalXP-q.xp);data.daily[k]=Math.max(0,(data.daily[k]||0)-q.xp);data.skillXP[q.skill]=Math.max(0,(data.skillXP[q.skill]||0)-q.xp);if(q.skill==="Academics"||q.skill==="General Knowledge")data.week.study=Math.max(0,data.week.study-1);if(q.skill==="Music"||q.skill==="Creativity")data.week.create=Math.max(0,data.week.create-1);if(arr.length<5)data.week.days=data.week.days.filter(x=>x!==k)}save();render()}
@@ -116,7 +177,79 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{doc
 document.getElementById("saveName").addEventListener("click",()=>{let n=document.getElementById("nameInput").value.trim();if(n){data.name=n;save();render()}});
 document.getElementById("exportData").addEventListener("click",()=>{let a=document.createElement("a"),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});a.href=URL.createObjectURL(blob);a.download="the-system-progress.json";a.click();URL.revokeObjectURL(a.href)});
 document.getElementById("resetData").addEventListener("click",()=>{if(confirm("Reset all player progress on this device? This cannot be undone.")){data=fresh();save();render()}});
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+
+/* Original soft ambient pad and subtle interface sounds. */
+let audioContext=null,musicMaster=null,musicNodes=[],musicTimer=null,musicPlaying=false;
+let soundEnabled=data.soundEnabled!==false;
+let musicVolume=Number.isFinite(data.musicVolume)?data.musicVolume:0.28;
+function getAudioContext(){
+ if(!audioContext){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioContext=new AC()}
+ if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
+ return audioContext;
+}
+function playUiSound(kind="tap"){
+ if(!soundEnabled)return;
+ const ctx=getAudioContext();if(!ctx)return;
+ const now=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
+ osc.type="sine";
+ osc.frequency.setValueAtTime(kind==="complete"?520:680,now);
+ osc.frequency.exponentialRampToValueAtTime(kind==="complete"?880:940,now+0.075);
+ gain.gain.setValueAtTime(0.0001,now);
+ gain.gain.exponentialRampToValueAtTime(kind==="complete"?0.065:0.028,now+0.012);
+ gain.gain.exponentialRampToValueAtTime(0.0001,now+0.16);
+ osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+0.17);
+}
+const ambientChords=[[146.83,220,293.66],[130.81,196,261.63],[164.81,246.94,329.63],[110,164.81,220]];
+let chordIndex=0;
+function setAmbientChord(){
+ if(!musicPlaying||!audioContext)return;
+ const chord=ambientChords[chordIndex%ambientChords.length];chordIndex++;
+ musicNodes.forEach((node,i)=>node.osc.frequency.setTargetAtTime(chord[i],audioContext.currentTime,2.2));
+}
+function updateAudioButtons(){
+ const musicLabel=musicPlaying?"PAUSE AMBIENCE":"PLAY AMBIENCE";
+ ["musicToggle","profileMusicToggle"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=musicLabel});
+ ["sfxToggle","profileSfxToggle"].forEach(id=>{const el=document.getElementById(id);if(el){el.textContent=id==="sfxToggle"?(soundEnabled?"SFX ON":"SFX OFF"):(soundEnabled?"SOUND EFFECTS: ON":"SOUND EFFECTS: OFF");el.classList.toggle("active",soundEnabled)}});
+}
+function startAmbient(){
+ const ctx=getAudioContext();if(!ctx)return;
+ musicPlaying=true;musicMaster=ctx.createGain();musicMaster.gain.value=musicVolume*0.15;musicMaster.connect(ctx.destination);
+ const chord=ambientChords[chordIndex%ambientChords.length];chordIndex++;
+ chord.forEach((freq,i)=>{
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type="sine";osc.frequency.value=freq;gain.gain.value=i===0?0.30:0.17;
+  osc.connect(gain);gain.connect(musicMaster);osc.start();musicNodes.push({osc,gain});
+ });
+ musicTimer=setInterval(setAmbientChord,9000);updateAudioButtons();
+}
+function stopAmbient(){
+ musicPlaying=false;
+ if(musicTimer){clearInterval(musicTimer);musicTimer=null}
+ if(musicMaster&&audioContext){
+  const master=musicMaster;master.gain.setTargetAtTime(0,audioContext.currentTime,0.35);
+  setTimeout(()=>{musicNodes.forEach(n=>{try{n.osc.stop()}catch(e){}});musicNodes=[];try{master.disconnect()}catch(e){}},1300);
+ }
+ musicMaster=null;updateAudioButtons();
+}
+function toggleMusic(){if(musicPlaying)stopAmbient();else startAmbient()}
+function toggleSfx(){soundEnabled=!soundEnabled;data.soundEnabled=soundEnabled;save();updateAudioButtons();if(soundEnabled)playUiSound()}
+document.addEventListener("click",e=>{
+ const target=e.target.closest("button,.check");
+ if(!target||["musicToggle","profileMusicToggle","sfxToggle","profileSfxToggle"].includes(target.id))return;
+ playUiSound(target.classList.contains("check")&&target.checked?"complete":"tap");
+},true);
+["musicToggle","profileMusicToggle"].forEach(id=>document.getElementById(id).addEventListener("click",toggleMusic));
+["sfxToggle","profileSfxToggle"].forEach(id=>document.getElementById(id).addEventListener("click",toggleSfx));
+const volumeControl=document.getElementById("musicVolume");
+if(volumeControl){
+ volumeControl.value=Math.round(musicVolume*100);
+ volumeControl.addEventListener("input",e=>{
+  musicVolume=Number(e.target.value)/100;data.musicVolume=musicVolume;save();
+  if(musicMaster&&audioContext)musicMaster.gain.setTargetAtTime(musicVolume*0.15,audioContext.currentTime,0.12);
+ });
+}
+updateAudioButtons();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 render();
 </script>
 </body>
